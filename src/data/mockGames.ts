@@ -1,7 +1,7 @@
 import { Game, SportLeague } from '../types';
 
 export const PRESET_DARES = [
-  'Loser buys the winner iced coffee before the next game',
+  'Loser runs 1km outside in an alien costume',
   'Loser posts an embarrassing throwback photo on their story for 24 hours',
   'Loser wears the rival team’s jersey or colors for a full day',
   'Loser has to do 30 pushups on video call right after the final whistle',
