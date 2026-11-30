@@ -14,6 +14,23 @@ const AVATAR_COLORS = [
   'bg-amber-600',
 ];
 
+const STARTER_BOTS: UserProfile[] = [
+  {
+    uid: 'bot-hoops-guru',
+    username: 'sam_salamander',
+    daresKept: 12,
+    avatarColor: 'bg-emerald-600',
+    createdAt: 1700000000000,
+  },
+  {
+    uid: 'bot-gridiron-ace',
+    username: 'ariana_armadillo',
+    daresKept: 9,
+    avatarColor: 'bg-cyan-600',
+    createdAt: 1700000000001,
+  },
+];
+
 export const authService = {
   async joinOrSwitchPlayer(username: string): Promise<UserProfile> {
     const cleanUsername = username.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
@@ -38,6 +55,22 @@ export const authService = {
     };
 
     const saved = await multiplayerStore.upsertUser(newProfile);
+
+    // Seed both starter bots and link them as accepted friends for the new player
+    const now = Date.now();
+    for (const bot of STARTER_BOTS) {
+      await multiplayerStore.upsertUser(bot);
+      await multiplayerStore.createFriendship({
+        id: `friend-${saved.uid}-${bot.uid}`,
+        requesterId: bot.uid,
+        requesterUsername: bot.username,
+        recipientId: saved.uid,
+        recipientUsername: saved.username,
+        status: 'accepted',
+        createdAt: now,
+      });
+    }
+
     setSessionUid(saved.uid);
     return saved;
   },
